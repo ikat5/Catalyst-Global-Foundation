@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Catalyst Global Foundation — CGF
 
-## Getting Started
+A 5-page NGO website built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS v4**. The design replicates the layout language of a modern Bangladeshi NGO site — teal/navy palette, pill buttons, rounded cards, and full-bleed impact banners — rebranded for Catalyst Global Foundation.
 
-First, run the development server:
+## Pages
+
+| Route | Description |
+|---|---|
+| `/` | Home — hero slider, donation widget, focus grid, projects, field stories |
+| `/focus/education` | Education Program |
+| `/focus/youth` | Youth Skill Development |
+| `/focus/food` | One Meal, One Hope |
+| `/focus/emergency-flood-relief` | Emergency Flood Relief |
+
+Per spec, **"Focus" is the only live item in the navbar** (hover or click it for the dropdown). About Us, Projects, Social Heroes, Join Us, and Updates are intentionally inert placeholders.
+
+## Getting started
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Where to put your logo
 
-To learn more about Next.js, take a look at the following resources:
+Replace the file at:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+public/logo.png
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Any square image works best (the navbar renders it at 48×48 in a circle). The current file is the provided CGF logo. **Note:** it was supplied as a JPEG — browsers render it fine, but for crispness on a white/dark background, export a true PNG with transparency and drop it in at the same path.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout: fonts, Navbar, Footer
+│   ├── page.tsx                # Home page
+│   ├── globals.css             # Tailwind v4 theme tokens (brand palette)
+│   └── focus/[slug]/page.tsx   # The four focus pages (statically generated)
+├── components/
+│   ├── Navbar.tsx              # Sticky nav + Focus dropdown + mobile menu
+│   ├── Footer.tsx
+│   ├── HeroSlider.tsx          # Auto-advancing cross-fade hero
+│   ├── DonationWidget.tsx      # Preset ৳ amounts, frequency, cause select
+│   ├── FocusCard.tsx / ProjectCard.tsx / StoryCard.tsx
+│   ├── StatsBanner.tsx         # Teal impact-stats strip
+│   ├── CtaBanner.tsx           # Bottom call-to-action block
+│   ├── SectionHeading.tsx
+│   └── Icon.tsx                # Shared inline SVG icon set
+└── lib/
+    ├── site.ts                 # Org constants + nav config
+    ├── home.ts                 # Home page content (slides, cards, stories)
+    └── focus.ts                # Typed content for all four focus pages
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Editing content
+
+All copy, stats, and images live in `src/lib/*.ts` as typed data — no need to touch JSX to change text. Images are hot-linked from Unsplash (`images.unsplash.com` is allow-listed in `next.config.ts`); swap any `photo-…` ID in `src/lib/home.ts` / `src/lib/focus.ts` to change a photo.
+
+## Notes
+
+- The donation widget is UI-only — wire `DonationWidget.tsx`'s submit handler to your payment gateway (SSLCommerz, bKash, Stripe, …) when ready.
+- Focus pages are fully data-driven: add an object to `focusPages` in `src/lib/focus.ts` and the route, metadata, and static params come along for free.

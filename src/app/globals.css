@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Brand tokens — palette lifted from the CGF style guide (teal + deep navy) */
+@theme {
+  --color-brand-50: #f0f8f9;
+  --color-brand-100: #e8f6f7;
+  --color-brand-200: #c9e9ea;
+  --color-brand-300: #7eeaea;
+  --color-brand-500: #2e959a;
+  --color-brand-600: #247a7e;
+  --color-brand-700: #1a6b6f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #4c6478;
+  --color-ink-900: #12283b;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white font-sans text-ink-900 antialiased;
+}
+
+::selection {
+  @apply bg-brand-500 text-white;
 }
