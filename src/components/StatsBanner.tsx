@@ -5,7 +5,7 @@ interface StatsBannerProps {
   stats: readonly FocusStat[];
 }
 
-/** Full-width teal impact strip, e.g. "300+ Students supported". */
+/** Full-width green impact strip, e.g. "300+ Students supported". */
 export default function StatsBanner({ title, stats }: StatsBannerProps) {
   return (
     <section className="relative overflow-hidden bg-brand-600 py-16">

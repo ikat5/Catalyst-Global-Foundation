@@ -10,7 +10,7 @@ export interface FocusStat {
 
 export interface FocusHero {
   kicker: string;
-  /** Headline renders as "<titleStart> <titleHighlight>" with the highlight in teal. */
+  /** Headline renders as "<titleStart> <titleHighlight>" with the highlight in brand green. */
   titleStart: string;
   titleHighlight: string;
   description: string;

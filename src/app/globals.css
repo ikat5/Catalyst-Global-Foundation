@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* Brand tokens — palette lifted from the CGF style guide (teal + deep navy) */
+/* Brand tokens — green palette anchored on #3E6B2B (brand-600) */
 @theme {
-  --color-brand-50: #f0f8f9;
-  --color-brand-100: #e8f6f7;
-  --color-brand-200: #c9e9ea;
-  --color-brand-300: #7eeaea;
-  --color-brand-500: #2e959a;
-  --color-brand-600: #247a7e;
-  --color-brand-700: #1a6b6f;
+  --color-brand-50: #f2f8ee;
+  --color-brand-100: #e7f1dd;
+  --color-brand-200: #cbe2b8;
+  --color-brand-300: #8ccb66;
+  --color-brand-500: #4c8433;
+  --color-brand-600: #3e6b2b;
+  --color-brand-700: #325722;
 
   --color-ink-400: #94a3b8;
   --color-ink-500: #4c6478;
