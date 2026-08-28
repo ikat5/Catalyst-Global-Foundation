@@ -49,8 +49,67 @@ export interface FocusPage {
   };
 }
 
-const unsplash = (id: string, w = 1600): string =>
-  `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+// Education — girl raising her hand in an indoor classroom
+const eduRaisedHand =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJx1gCUV5tHrxFyZNN3_CnxG7MdF-LA3ObfPE0twbARQ&s=10";
+// Education — children seated on floor mats with tablets at a community learning centre
+const eduFloorMats =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfD8GNFv1oVd9BL1VlV531tvmB62JN0NhS3z-yVhpwBQ&s=10";
+// Education — children outdoors joyfully holding new textbooks
+const eduOutdoorBooks =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVDsaEfMShy4kNiH-fqgPquC_p5OnL-R0Eslsx8sKnQS8xHDCqknW3jIE&s=10";
+// Education — secondary school girls in uniform carrying textbooks
+const eduUniformGirls =
+  "https://www.tbsnews.net/sites/default/files/styles/big_2/public/images/2021/11/15/textbook.jpeg";
+// Education — students filling a large hall for a board examination
+const eduExamHall =
+  "https://ecdn.dhakatribune.net/contents/cache/images/640x359x1/uploads/dten/2015/11/MahmudOpu-2.jpg";
+
+// Flood — aerial view of a flooded village, roads and homes submerged (view A)
+const floodAerialA =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx-_aRMoZgfHyks-Vw4UgQ8EPRCA_JStHVqe-1UJ9_Bg&s=10";
+// Flood — family wading through chest-deep floodwater carrying belongings
+const floodWading =
+  "https://www.reuters.com/resizer/v2/32OZC5IAGFONNOCPJCDNWAODFY.jpg?auth=73b31a3bc879bfbebb408a0656f108a349dcd7e9777e82cfc0609d912b753c6b&height=628&width=1200&quality=80&smart=true";
+// Flood — aerial view of a flooded village, homes and fields submerged (view B)
+const floodAerialB =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR13DALlssrkaunjLMOW6uJVQw6NUAzgmd2PZ9WAEEKQ&s=10";
+
+// Emergency relief — relief team distributing supplies by boat to a flooded house
+const reliefBoat =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNwFB_AyFBZ7GCnOUSgfmIrK9UqEGweQNn8d0NmIKHCREoYINAg3ty_y4&s=10";
+// Emergency relief — volunteers on a raft delivering water and food to a flooded home
+const reliefRaftSupplies =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLrhuclePLYrtdHBHH3LTdeX_WfzCOgeM9dSeyMEsbLA&s=10";
+// Emergency relief — volunteers carrying relief sacks along a muddy, flooded path
+const reliefMuddyPath =
+  "https://dgikh81ssvyrj.cloudfront.net/media/images/delivers-dry-food.2e16d0ba.format-jpeg.fill-400x300-c100.jpg";
+
+// Youth — women showing block-printed textile craftwork from training
+const youthCraft =
+  "https://www.unicef.org/bangladesh/sites/unicef.org.bangladesh/files/styles/large/public/MPC-UNICEF-Hero.webp?itok=clluHhhs";
+// Youth — trainees at computer workstations wearing headsets
+const youthCallCentre =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8Op3zCkbi95i2x4YBy3WMLV4xI66oIyYUwZxjU6I6iAz-hWWbwy84VGM&s=10";
+// Youth — young woman operating an industrial sewing machine after training
+const youthSewing =
+  "https://www.swisscontact.org/_Resources/Persistent/2/3/5/0/23501d0b8702b94df1bfd6479af09f95d6bfc4c1/AP_08909-3504x2335.jpg";
+
+// Food — hands cupped together holding a share of grain
+const foodGrainHands =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQbLF1gOMS7EWvQsHw1Jb19vQ09R0IaqPaeKMpgIwDpxTmqToB30sxh_c&s=10";
+// Food — organised street food distribution from large cooking pots
+const foodDistribution =
+  "https://www.shutterstock.com/editorial/image-editorial/M3T1I117M4T6Q744NzQxOTE=/impoverished-children-low-income-people-receives-cooked-food-440nw-12410716f.jpg";
+// Food — a crowd reaching out for food packets during an emergency distribution
+const foodCrowdReaching =
+  "https://thefe-bd.sgp1.cdn.digitaloceanspaces.com/uploads/1507816136.JPG";
+// Food — a child eating a bowl of food outdoors
+const foodChildEating =
+  "https://www.thedailystar.net/sites/default/files/styles/big_1/public/images/2025/07/27/op_2_star_file.jpg?h=56d53079";
+// Food — a volunteer scooping lentils into a family's ration bag
+const foodLentilScoop =
+  "https://static.bonikbarta.com/original_images/Poverty_TCB_Food_Staff_photographer.jpg";
 
 export const focusPages: FocusPage[] = [
   {
@@ -64,8 +123,8 @@ export const focusPages: FocusPage[] = [
       description:
         "We believe education is the most powerful weapon you can use to change the world. Our mission is to bridge the gap between poverty and potential.",
       image: {
-        src: unsplash("photo-1509062522246-3755977927d7"),
-        alt: "Children raising their hands in a classroom",
+        src: eduRaisedHand,
+        alt: "A student raising her hand eagerly during class in a Bangladeshi classroom",
       },
       badge: { value: "100%", label: "Free Education" },
     },
@@ -76,8 +135,8 @@ export const focusPages: FocusPage[] = [
         title: "Under the Sky School",
         body: "A safe, open-air learning space for street-connected children — free from rigid classrooms and fixed syllabuses. Learning begins with trust, conversation, and curiosity, focusing on basic literacy, life skills, and confidence.",
         image: {
-          src: unsplash("photo-1427504494785-3a9ca7044f45", 1200),
-          alt: "Teacher leading an open class of children",
+          src: eduFloorMats,
+          alt: "Children seated together on mats, learning with tablets at an informal learning space",
         },
       },
       {
@@ -85,8 +144,8 @@ export const focusPages: FocusPage[] = [
         title: "Permanent School",
         body: "A stable, supportive environment where underprivileged children receive formal education aligned with the national curriculum. Beyond textbooks, we build character, confidence, and leadership.",
         image: {
-          src: unsplash("photo-1503676260728-1c00da094a0b", 1200),
-          alt: "Student with a backpack at a chalkboard",
+          src: eduExamHall,
+          alt: "Students filling a large hall to sit their board examination",
         },
       },
       {
@@ -94,8 +153,8 @@ export const focusPages: FocusPage[] = [
         title: "Residential School",
         body: "Street children need more than a classroom — they need stability. Our residential facility offers a secure, home-like environment with trained caregivers, strong safeguarding, and consistent adult guidance.",
         image: {
-          src: unsplash("photo-1541802645635-11f2286a7482", 1200),
-          alt: "Child studying at a desk with books",
+          src: eduUniformGirls,
+          alt: "Secondary school girls in uniform carrying their textbooks",
         },
       },
     ],
@@ -112,8 +171,8 @@ export const focusPages: FocusPage[] = [
           "Tuition support so every child can stay in school and keep learning",
         ],
         image: {
-          src: unsplash("photo-1456513080510-7bf3a84b82f8"),
-          alt: "School desk with notebooks and supplies",
+          src: eduOutdoorBooks,
+          alt: "Children joyfully holding their new textbooks outside school",
         },
       },
       {
@@ -122,8 +181,8 @@ export const focusPages: FocusPage[] = [
           "Hungry children cannot learn. Every child in our program receives regular, nourishing meals that support healthy growth, along with routine health check-ups and co-curricular activities that let childhood flourish.",
         ],
         image: {
-          src: unsplash("photo-1594708767771-a7502209ff51"),
-          alt: "Happy children playing together outdoors",
+          src: eduFloorMats,
+          alt: "Children engaged and smiling together during a learning session",
         },
       },
     ],
@@ -151,8 +210,8 @@ export const focusPages: FocusPage[] = [
       description:
         "Millions of young people enter the job market with ambition but no marketable skills. We bridge that gap with hands-on, employer-aligned training — and stay until the first salary arrives.",
       image: {
-        src: unsplash("photo-1552664730-d307ca884978"),
-        alt: "Young people collaborating around a table in a workshop",
+        src: youthCraft,
+        alt: "Women trainees showing textile craftwork completed during their training",
       },
       badge: { value: "70%", label: "Job Placement" },
     },
@@ -163,8 +222,8 @@ export const focusPages: FocusPage[] = [
         title: "Technical Training",
         body: "Aptitude tests map each youth to the right trade — tailoring, electronics, IT, driving, and more — followed by months of hands-on practice with experienced trainers.",
         image: {
-          src: unsplash("photo-1522202176988-66273c2fd55f", 1200),
-          alt: "Students learning together on laptops",
+          src: youthSewing,
+          alt: "A trainee operating an industrial sewing machine",
         },
       },
       {
@@ -172,8 +231,8 @@ export const focusPages: FocusPage[] = [
         title: "Soft Skills Lab",
         body: "Communication, customer service, and confidence — real-world customer interaction builds the responsibility employers actually hire for.",
         image: {
-          src: unsplash("photo-1531482615713-2afd69097998", 1200),
-          alt: "Young professionals in a training session",
+          src: youthCallCentre,
+          alt: "Trainees at computer workstations building customer service skills",
         },
       },
       {
@@ -181,8 +240,8 @@ export const focusPages: FocusPage[] = [
         title: "Job Placement Cell",
         body: "A network of 30+ partner employers, interview preparation, and a full year of follow-up — or seed capital and a toolkit for those who choose self-employment.",
         image: {
-          src: unsplash("photo-1556761175-b413da4baf72", 1200),
-          alt: "Team members discussing at an office table",
+          src: youthCraft,
+          alt: "Graduates whose new skills helped them find steady work",
         },
       },
     ],
@@ -194,8 +253,8 @@ export const focusPages: FocusPage[] = [
           "Our field officers follow up for a full year to make sure each business takes root.",
         ],
         image: {
-          src: unsplash("photo-1521737711867-e3b97375f902"),
-          alt: "Young trainees working together on a project",
+          src: youthSewing,
+          alt: "A graduate using her donor-funded sewing machine to earn an income",
         },
       },
       {
@@ -204,8 +263,8 @@ export const focusPages: FocusPage[] = [
           "Graduates join our Youth Leader network, mentoring the next batch of trainees and organising community drives — from tree planting to blood donation camps. Skills feed families; leadership transforms neighbourhoods.",
         ],
         image: {
-          src: unsplash("photo-1529156069898-49953e39b3ac"),
-          alt: "Group of young friends celebrating together",
+          src: youthCallCentre,
+          alt: "Young trainees working together at a shared workspace",
         },
       },
     ],
@@ -233,8 +292,8 @@ export const focusPages: FocusPage[] = [
       description:
         "For daily-wage earners, a day without work means a day without food. Our kitchens, ration kits, and volunteers stand in that gap — every single day of the year.",
       image: {
-        src: unsplash("photo-1488521787991-ed7bbaae773c"),
-        alt: "Volunteer handing food to a person in need",
+        src: foodGrainHands,
+        alt: "Hands reaching together, sharing a handful of grain",
       },
       badge: { value: "45K+", label: "Meals Served" },
     },
@@ -245,8 +304,8 @@ export const focusPages: FocusPage[] = [
         title: "Cooked Food Distribution",
         body: "Hot, freshly cooked meals prepared in our community kitchens, served at fixed city points, and carried by volunteers to street children and elderly people who cannot come to us.",
         image: {
-          src: unsplash("photo-1593113598332-cd288d649433", 1200),
-          alt: "Volunteers packing food boxes for distribution",
+          src: foodDistribution,
+          alt: "Volunteers ladling hot cooked food for a queue of people on the street",
         },
       },
       {
@@ -254,8 +313,8 @@ export const focusPages: FocusPage[] = [
         title: "Dry Ration Kits",
         body: "Two-week family kits — rice, lentils, oil, salt, and essentials — delivered to the doorstep when a breadwinner falls ill or work disappears, keeping households stable through crisis.",
         image: {
-          src: unsplash("photo-1547496502-affa22d38842", 1200),
-          alt: "Bowls of freshly prepared food",
+          src: foodLentilScoop,
+          alt: "A volunteer scooping lentils into a family's ration bag",
         },
       },
       {
@@ -263,8 +322,8 @@ export const focusPages: FocusPage[] = [
         title: "Child Nutrition Program",
         body: "Regular, nourishing meals for every child in our education program — because a full stomach is the first school supply, and often the reason a child comes to class at all.",
         image: {
-          src: unsplash("photo-1600861194942-f883de0dfe96", 1200),
-          alt: "Donation box filled with food supplies",
+          src: foodChildEating,
+          alt: "A child eating a bowl of food provided through the nutrition program",
         },
       },
     ],
@@ -276,8 +335,8 @@ export const focusPages: FocusPage[] = [
           "Our volunteers move through the city every day, ensuring a warm meal finds everyone the system forgot.",
         ],
         image: {
-          src: unsplash("photo-1504674900247-0877df9cc836"),
-          alt: "Freshly cooked meal ready to serve",
+          src: foodLentilScoop,
+          alt: "Dry ration supplies being handed to a family in need",
         },
       },
       {
@@ -291,8 +350,8 @@ export const focusPages: FocusPage[] = [
           "Serving 365 days a year — including Eid, floods, and lockdowns",
         ],
         image: {
-          src: unsplash("photo-1532629345422-7515f3d16bb6"),
-          alt: "Hands offering support with a small gift",
+          src: foodCrowdReaching,
+          alt: "A crowd reaching out for food packets during an emergency distribution",
         },
       },
     ],
@@ -320,8 +379,8 @@ export const focusPages: FocusPage[] = [
       description:
         "For families who lose their homes, crops, and livestock overnight, every flood is a private catastrophe. Our emergency teams deploy within 72 hours of a flood alert — and stay for the long road home.",
       image: {
-        src: unsplash("photo-1547683905-f686c993aae5"),
-        alt: "Flooded river landscape after heavy monsoon rain",
+        src: floodWading,
+        alt: "A family wading through chest-deep floodwater carrying their belongings to safety",
       },
       badge: { value: "72h", label: "Response Time" },
     },
@@ -332,8 +391,8 @@ export const focusPages: FocusPage[] = [
         title: "Disaster Relief Camps",
         body: "Temporary shelters deployed rapidly for displaced families — safe, dry spaces with clean water, sanitation, and on-site medical attention, stocked before the monsoon peaks.",
         image: {
-          src: unsplash("photo-1428592953211-077101b2021b", 1200),
-          alt: "Heavy monsoon rain falling on a street",
+          src: reliefRaftSupplies,
+          alt: "Relief volunteers unloading water and food supplies at a flooded home",
         },
       },
       {
@@ -341,8 +400,8 @@ export const focusPages: FocusPage[] = [
         title: "Boat Supply Lines",
         body: "Boats loaded with dry food, drinking water, oral saline, and candles reach villages cut off by floodwater — prioritising children, expectant mothers, and the elderly.",
         image: {
-          src: unsplash("photo-1545276070-ec815f01c6ec", 1200),
-          alt: "Boat moving across open water",
+          src: reliefBoat,
+          alt: "Aid workers distributing supplies by boat to families cut off by floodwater",
         },
       },
       {
@@ -350,8 +409,8 @@ export const focusPages: FocusPage[] = [
         title: "Rebuild Grants",
         body: "House-repair grants, replacement livestock, seeds for the next planting season, and cash support that lets families restart with dignity rather than debt.",
         image: {
-          src: unsplash("photo-1469571486292-0ba58a3f068b", 1200),
-          alt: "Community members standing together at sunset",
+          src: reliefMuddyPath,
+          alt: "Volunteers carrying relief and rebuilding supplies along a flood-damaged path",
         },
       },
     ],
@@ -367,8 +426,8 @@ export const focusPages: FocusPage[] = [
           "Medical camps treating water-borne illness on site",
         ],
         image: {
-          src: unsplash("photo-1561553873-e8491a564fd0"),
-          alt: "Rickshaw moving through monsoon rain",
+          src: floodAerialA,
+          alt: "Aerial view of a flooded village with roads and homes submerged",
         },
       },
       {
@@ -377,8 +436,8 @@ export const focusPages: FocusPage[] = [
           "Relief does not end when the flood does. We follow families through every phase — rescue and evacuation, emergency shelter and food, and finally rebuilding — helping people return home and restart their livelihoods.",
         ],
         image: {
-          src: unsplash("photo-1593113598332-cd288d649433"),
-          alt: "Relief volunteers organising emergency supply boxes",
+          src: floodAerialB,
+          alt: "Aerial view showing how floodwater has surrounded homes and fields",
         },
       },
     ],

@@ -1,7 +1,42 @@
 import type { RemoteImage } from "./focus";
 
-const unsplash = (id: string, w = 1600): string =>
-  `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+// Education — girl raising her hand in an indoor classroom
+const eduRaisedHand =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJx1gCUV5tHrxFyZNN3_CnxG7MdF-LA3ObfPE0twbARQ&s=10";
+// Education — children seated on floor mats with tablets at a community learning centre
+const eduFloorMats =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfD8GNFv1oVd9BL1VlV531tvmB62JN0NhS3z-yVhpwBQ&s=10";
+// Education — children outdoors joyfully holding new textbooks
+const eduOutdoorBooks =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVDsaEfMShy4kNiH-fqgPquC_p5OnL-R0Eslsx8sKnQS8xHDCqknW3jIE&s=10";
+// Education — secondary school girls in uniform carrying textbooks
+const eduUniformGirls =
+  "https://www.tbsnews.net/sites/default/files/styles/big_2/public/images/2021/11/15/textbook.jpeg";
+
+// Flood — family in a boat navigating a flooded village, submerged houses
+const floodBoatWide =
+  "https://www.reuters.com/resizer/v2/TB7GE5FYLVMWDIWJVVCCU5BG5M.jpg?auth=6ff5bb781615aca91a34491df854d96b63b19fb597cae7c4aac66672959c82ce&width=640&quality=80";
+
+// Emergency relief — aid worker handing a food packet to a family by their damaged home
+const reliefHandoff =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRO9clOOTCO_ePuYcZyRuWj-hd3qEfgkGuXUWaqY8LyZNTFZVLeX_ag_Y&s=10";
+// Emergency relief — relief team distributing supplies by boat to a flooded house
+const reliefBoat =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNwFB_AyFBZ7GCnOUSgfmIrK9UqEGweQNn8d0NmIKHCREoYINAg3ty_y4&s=10";
+
+// Youth — women showing block-printed textile craftwork from training
+const youthCraft =
+  "https://www.unicef.org/bangladesh/sites/unicef.org.bangladesh/files/styles/large/public/MPC-UNICEF-Hero.webp?itok=clluHhhs";
+// Youth — young woman operating an industrial sewing machine after training
+const youthSewing =
+  "https://www.swisscontact.org/_Resources/Persistent/2/3/5/0/23501d0b8702b94df1bfd6479af09f95d6bfc4c1/AP_08909-3504x2335.jpg";
+
+// Food — organised street food distribution from large cooking pots
+const foodDistribution =
+  "https://www.shutterstock.com/editorial/image-editorial/M3T1I117M4T6Q744NzQxOTE=/impoverished-children-low-income-people-receives-cooked-food-440nw-12410716f.jpg";
+// Food — a child eating a bowl of food outdoors
+const foodChildEating =
+  "https://www.thedailystar.net/sites/default/files/styles/big_1/public/images/2025/07/27/op_2_star_file.jpg?h=56d53079";
 
 export interface HeroSlide {
   image: RemoteImage;
@@ -13,8 +48,8 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     image: {
-      src: unsplash("photo-1509062522246-3755977927d7", 2000),
-      alt: "Children raising hands in a classroom",
+      src: eduRaisedHand,
+      alt: "A student raising her hand eagerly during class in a Bangladeshi classroom",
     },
     kicker: "Catalyst Global Foundation",
     title: "A helping hand for a better tomorrow",
@@ -23,8 +58,8 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     image: {
-      src: unsplash("photo-1593113598332-cd288d649433", 2000),
-      alt: "Volunteers packing relief food boxes",
+      src: foodDistribution,
+      alt: "Volunteers ladling hot cooked food for a queue of people on the street",
     },
     kicker: "One Meal, One Hope",
     title: "Hunger cannot wait — neither do we",
@@ -33,8 +68,8 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     image: {
-      src: unsplash("photo-1547683905-f686c993aae5", 2000),
-      alt: "Flooded river after monsoon rain",
+      src: floodBoatWide,
+      alt: "A family being boated to safety past submerged homes after monsoon flooding",
     },
     kicker: "Emergency Flood Relief",
     title: "When the waters rise, we move first",
@@ -106,8 +141,8 @@ export interface ProjectItem {
 export const projects: ProjectItem[] = [
   {
     image: {
-      src: unsplash("photo-1503676260728-1c00da094a0b", 1200),
-      alt: "Student with a backpack at a chalkboard",
+      src: eduFloorMats,
+      alt: "Children seated together on mats, learning with tablets at a community learning centre",
     },
     category: "Education",
     title: "Hope Learning Centres",
@@ -117,8 +152,8 @@ export const projects: ProjectItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1521737711867-e3b97375f902", 1200),
-      alt: "Young trainees collaborating",
+      src: youthSewing,
+      alt: "A young woman operating an industrial sewing machine after vocational training",
     },
     category: "Livelihood",
     title: "Project Uddom",
@@ -128,8 +163,8 @@ export const projects: ProjectItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1488521787991-ed7bbaae773c", 1200),
-      alt: "Hands offering food to a person in need",
+      src: foodChildEating,
+      alt: "A child eating a bowl of food provided through the program",
     },
     category: "Food Security",
     title: "One Meal, One Hope",
@@ -139,8 +174,8 @@ export const projects: ProjectItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1428592953211-077101b2021b", 1200),
-      alt: "Monsoon rain over a city street",
+      src: reliefBoat,
+      alt: "Relief volunteers delivering food packets by boat to a flooded home",
     },
     category: "Emergency",
     title: "Flood Response Fund",
@@ -150,8 +185,8 @@ export const projects: ProjectItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1532629345422-7515f3d16bb6", 1200),
-      alt: "Hands holding a small plant and coins",
+      src: eduUniformGirls,
+      alt: "Secondary school girls in uniform carrying their textbooks",
     },
     category: "Sponsorship",
     title: "Be a Child's Friend",
@@ -161,8 +196,8 @@ export const projects: ProjectItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1469571486292-0ba58a3f068b", 1200),
-      alt: "Community members gathered at sunset",
+      src: reliefHandoff,
+      alt: "A relief worker handing food aid to a family beside their damaged home",
     },
     category: "Community",
     title: "Safe Shelter Initiative",
@@ -183,8 +218,8 @@ export interface StoryItem {
 export const stories: StoryItem[] = [
   {
     image: {
-      src: unsplash("photo-1427504494785-3a9ca7044f45", 1200),
-      alt: "Teacher helping students in class",
+      src: eduOutdoorBooks,
+      alt: "Children joyfully holding their new textbooks outside school",
     },
     date: "12 Aug 2026",
     category: "Field Story",
@@ -194,8 +229,8 @@ export const stories: StoryItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1552664730-d307ca884978", 1200),
-      alt: "Workshop participants around a table",
+      src: youthCraft,
+      alt: "Young women showing textile craftwork completed during their training",
     },
     date: "28 Jul 2026",
     category: "Update",
@@ -205,8 +240,8 @@ export const stories: StoryItem[] = [
   },
   {
     image: {
-      src: unsplash("photo-1593113598332-cd288d649433", 1200),
-      alt: "Volunteers organising food parcels",
+      src: foodDistribution,
+      alt: "Volunteers serving hot meals from large cooking pots during the monsoon response",
     },
     date: "15 Jul 2026",
     category: "Field Story",
